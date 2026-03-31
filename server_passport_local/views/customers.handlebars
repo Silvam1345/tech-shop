@@ -1,0 +1,48 @@
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+    <h1>Customer List</h1>
+
+    <div class="customers-container">
+
+        {{#each customers}}
+            <div class="customer-card">
+
+                <div class="customer-header">
+                    <strong>ID:</strong>
+                    <a href="/customer/{{_id}}">{{_id}}</a>
+                </div>
+
+                <div class="customer-field">
+                    <strong>Name:</strong> {{name}}
+                </div>
+
+                <div class="customer-field">
+                    <strong>Orders:</strong>
+
+                    {{#if orders.length}}
+                        <ul class="order-list">
+                            {{#each orders}}
+                                <li>
+                                    <a href="/order/{{_id}}">
+                                        {{_id}}
+                                    </a>
+                                </li>
+                            {{/each}}
+                        </ul>
+                    {{else}}
+                        <span>None</span>
+                    {{/if}}
+
+                </div>
+
+            </div>
+        {{/each}}
+
+    </div>
+
+</body>

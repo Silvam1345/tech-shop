@@ -1,0 +1,34 @@
+[
+  {
+    "_id": "u001",
+    "name": "Alice Johnson",
+    "username": "alicej",
+    "password": "2345",
+    "role": "Customer",
+    "orders": ["o101", "o102"]
+  },
+  {
+    "_id": "u002",
+    "name": "Brian Thompson",
+    "username": "briant",
+    "password": "6789",
+    "role": "Customer",
+    "orders": ["o103","o104","o105"]
+  },
+  {
+    "_id": "u003",
+    "name": "Carla Mendes",
+    "username": "carlam",
+    "password": "2048",
+    "role": "Admin",
+    "orders": []
+  },
+  {
+    "_id": "u004",
+    "name": "David Nguyen",
+    "username": "davidn",
+    "password": "1357",
+    "role": "Admin",
+    "orders": []
+  }
+]

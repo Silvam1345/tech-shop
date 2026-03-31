@@ -1,0 +1,81 @@
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+<h1 style="text-align:center;">Product Catalog</h1>
+
+<div class="search-container">
+
+    <!-- 🔎 Search By Name -->
+    <form action="/products/byName" method="POST" class="search-row">
+        <label>Search by Name:</label>
+        <input type="text" name="name" placeholder="Enter product name">
+        <button type="submit" class="primary-btn small-btn">Search</button>
+    </form>
+
+    <!-- 📝 Search By Description -->
+    <form action="/products/byDescription" method="POST" class="search-row">
+        <label>Search by Description:</label>
+        <input type="text" name="description" placeholder="Enter description keyword">
+        <button type="submit" class="primary-btn small-btn">Search</button>
+    </form>
+
+    <!-- 💲 Search By Price Range -->
+    <form action="/products/byPriceRange" method="POST" class="search-row">
+        <label>Search by Price:</label>
+        <input type="number" step="0.01" name="minPrice" placeholder="Min">
+        <input type="number" step="0.01" name="maxPrice" placeholder="Max">
+        <button type="submit" class="primary-btn small-btn">Search</button>
+    </form>
+
+</div>
+
+<div class="centered-clear-button">
+    <a href="/products" class="secondary-btn small-btn">Clear</a>
+</div>
+
+
+<hr class="divider"/>
+
+<!-- Admin Add Product Button -->
+{{#if user}}
+    {{#if isAdmin}}
+        <div class="centered-button">
+            <a href="/addProduct" class="primary-btn">Add Product</a>
+        </div>
+    {{/if}}
+{{/if}}
+
+{{#if query}}
+    <div class="query-display">
+        Query parameter(s): {{query}}
+    </div>
+{{/if}}
+
+<div class="table-container">
+    <table class="products-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Price ($)</th>
+                <th>Total Quantity</th>
+            </tr>
+        </thead>
+        <tbody>
+            {{#each products}}
+                <tr>
+                    <td><a href="/product/{{_id}}">{{name}}</a></td>
+                    <td>{{description}}</td>
+                    <td>{{price}}</td>
+                    <td>{{total_quantity}}</td>
+                </tr>
+            {{/each}}
+        </tbody>
+    </table>
+</div>
+
+</body>

@@ -1,0 +1,80 @@
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+    <h1>Product Details</h1>
+    <div class="centered-button">
+        <a href="/products" class="secondary-btn">Back to Product Catalog</a>
+    </div>
+    
+    <div class="centered-button">
+                <a href="/addOrder/{{product._id}}" class="primary-btn">Order Product</a>
+    </div>
+    {{#if product}}
+
+        <div class="product-card">
+            {{#if isAdmin}}
+                <div class="product-field">
+                    <span class="label">ID:</span>
+                    <span>{{product._id}}</span>
+                </div>
+            {{/if}}
+            <div class="product-field">
+                <span class="label">Name:</span>
+                <span>{{product.name}}</span>
+            </div>
+
+            <div class="product-field">
+                <span class="label">Description:</span>
+                <span>{{product.description}}</span>
+            </div>
+
+            <div class="product-field">
+                <span class="label">Price:</span>
+                <span>${{product.price}}</span>
+            </div>
+
+            <div class="product-field">
+                <span class="label">Available Quantity:</span>
+                <span>{{product.total_quantity}}</span>
+            </div>
+
+        </div>
+
+        <br>
+       
+        
+
+        <!-- 🔐 Admin Controls -->
+        {{#if isAdmin}}
+            <div class="admin-controls">
+
+                <!-- Update Button -->
+                <form action="/editProduct/{{product._id}}" method="GET">
+                    <button type="submit">Edit</button>
+                </form>
+
+                <!-- Delete Button -->
+                <form action="/deleteProduct/{{product._id}}" method="POST">
+                    <button type="submit" class="delete-btn"
+                        onclick="return confirm('Are you sure you want to delete this product?');">
+                        Delete
+                    </button>
+                </form>
+
+            </div>
+        {{/if}}
+
+    {{else}}
+
+        <p>No product found with ID: <strong>{{query}}</strong></p>
+
+    {{/if}}
+
+    <br>
+
+
+</body>

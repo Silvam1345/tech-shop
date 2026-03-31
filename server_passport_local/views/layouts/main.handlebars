@@ -1,0 +1,42 @@
+<!doctype html>
+<html>
+<head>
+    <title>CS602 Term Project</title>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+<header class="main-header">
+    <img src="/images/shopping-cart.png" alt="cart" class="logo">
+    <h1 class="app-title">Tech-to-Me</h1>
+</header>
+
+<nav class="main-nav">
+    {{#if user}}
+        <a href="/">Home</a>
+        <a href="/account">My Account</a>
+        <a href="/products">Products</a>
+        <a href="/myOrders">My Orders</a>
+
+        {{#if isAdmin}}
+            <a href="/customers">Customers</a>
+        {{/if}}
+
+        <a href="/logout">Log Out</a>
+    {{else}}
+        <a href="/">Home</a>
+        <a href="/products">Products</a>
+        <a href="/login">Log In</a>
+    {{/if}}
+</nav>
+
+<hr class="divider"/>
+
+<div class="content-container">
+    {{{body}}}
+</div>
+
+</body>
+</html>

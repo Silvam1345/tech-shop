@@ -1,0 +1,37 @@
+[
+  {
+    "_id": "o101",
+    "user": "u001",
+    "product": "p001",
+    "product_quantity": 1,
+    "total_price": 129.99
+  },
+  {
+    "_id": "o102",
+    "user": "u001",
+    "product": "p003",
+    "product_quantity": 2,
+    "total_price": 69.9
+  },
+  {
+    "_id": "o103",
+    "user": "u002",
+    "product": "p005",
+    "product_quantity": 1,
+    "total_price": 89
+  },
+  {
+    "_id": "o104",
+    "user": "u002",
+    "product": "p007",
+    "product_quantity": 1,
+    "total_price": 149.99
+  },
+  {
+    "_id": "o105",
+    "user": "u002",
+    "product": "p009",
+    "product_quantity": 2,
+    "total_price": 89.98
+  }
+]

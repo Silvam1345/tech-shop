@@ -1,0 +1,72 @@
+[
+  {
+    "_id": "p001",
+    "name": "Wireless Bluetooth Headphones",
+    "description": "Noise-cancelling over-ear headphones with up to 30 hours of battery life.",
+    "price": 129.99,
+    "total_quantity": 50
+  },
+  {
+    "_id": "p002",
+    "name": "Smart LED Light Bulb",
+    "description": "Energy-efficient LED bulb with customizable colors and app control.",
+    "price": 19.99,
+    "total_quantity": 200
+  },
+  {
+    "_id": "p003",
+    "name": "Portable Power Bank",
+    "description": "10,000mAh compact power bank with fast charging support.",
+    "price": 34.95,
+    "total_quantity": 120
+  },
+  {
+    "_id": "p004",
+    "name": "Gaming Mouse",
+    "description": "Ergonomic wired mouse with adjustable DPI and RGB lighting.",
+    "price": 59.99,
+    "total_quantity": 80
+  },
+  {
+    "_id": "p005",
+    "name": "Mechanical Keyboard",
+    "description": "Backlit mechanical keyboard with hot-swappable switches.",
+    "price": 89,
+    "total_quantity": 70
+  },
+  {
+    "_id": "p006",
+    "name": "4K Action Camera",
+    "description": "Waterproof action camera with wide-angle lens and stabilization.",
+    "price": 199.99,
+    "total_quantity": 40
+  },
+  {
+    "_id": "p007",
+    "name": "Smartwatch Pro X",
+    "description": "Fitness smartwatch with GPS, heart rate monitor, and sleep tracking.",
+    "price": 149.99,
+    "total_quantity": 65
+  },
+  {
+    "_id": "p008",
+    "name": "Wireless Charging Pad",
+    "description": "Fast wireless charging pad compatible with iPhone and Android devices.",
+    "price": 24.95,
+    "total_quantity": 150
+  },
+  {
+    "_id": "p009",
+    "name": "USB-C Hub Adapter",
+    "description": "7-in-1 USB-C hub with HDMI, SD card, and multiple USB ports.",
+    "price": 44.99,
+    "total_quantity": 90
+  },
+  {
+    "_id": "p010",
+    "name": "Noise-Isolating Earbuds",
+    "description": "In-ear wired earbuds with built-in microphone and deep bass.",
+    "price": 29.99,
+    "total_quantity": 110
+  }
+]

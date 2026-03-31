@@ -1,0 +1,130 @@
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+<h1>
+    {{#if isEdit}}
+        Update Order
+    {{else}}
+        Create Order
+    {{/if}}
+</h1>
+
+{{#if product}}
+
+<div class="product-card">
+
+    <!-- Product Info -->
+    <div class="product-field">
+        <span class="label">Product:</span>
+        <span>{{product.name}}</span>
+    </div>
+
+    <div class="product-field">
+        <span class="label">Price Per Unit:</span>
+        <span>$<span id="unitPrice">{{product.price}}</span></span>
+    </div>
+
+    <div class="product-field">
+        <span class="label">Available Stock:</span>
+        <span id="availableStock">{{product.total_quantity}}</span>
+    </div>
+
+    <hr>
+
+    <!-- FORM -->
+    <form
+        action="{{#if isEdit}}/editOrder/{{order._id}}{{else}}/addOrder/{{product._id}}{{/if}}"
+        method="POST"
+        class="product-form"
+    >
+
+        <div class="form-group">
+            <label for="product_quantity">Quantity</label>
+            <input
+                type="number"
+                id="product_quantity"
+                name="product_quantity"
+                min="1"
+                value="{{#if isEdit}}{{order.product_quantity}}{{/if}}"
+                required
+            >
+        </div>
+
+        <!-- Estimated Total -->
+        <div class="form-group">
+            <label>Estimated Total:</label>
+            <p>$<span id="totalPrice">0.00</span></p>
+        </div>
+
+        <!-- Stock Warning -->
+        <div id="stockWarning" class="warning-message" style="display:none;">
+            ⚠ Quantity exceeds available stock!
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-buttons">
+
+            <button type="submit" id="submitBtn" class="primary-btn">
+                {{#if isEdit}}
+                    Update Order
+                {{else}}
+                    Create Order
+                {{/if}}
+            </button>
+
+            <a href="{{#if isEdit}}/order/{{order._id}}{{else}}/product/{{product._id}}{{/if}}"
+               class="secondary-btn">
+                Cancel
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{{else}}
+
+<div class="product-card">
+    <p>Product not found.</p>
+</div>
+
+{{/if}}
+
+<script>
+(function () {
+
+    const quantityInput = document.getElementById("product_quantity");
+    const totalDisplay = document.getElementById("totalPrice");
+    const warningBox = document.getElementById("stockWarning");
+    const submitBtn = document.getElementById("submitBtn");
+
+    const pricePerUnit = parseFloat(document.getElementById("unitPrice").textContent);
+    const availableStock = parseInt(document.getElementById("availableStock").textContent);
+
+    function updateValues() {
+        const quantity = parseInt(quantityInput.value) || 0;
+        const total = quantity * pricePerUnit;
+
+        totalDisplay.textContent = total.toFixed(2);
+
+        if (quantity > availableStock) {
+            warningBox.style.display = "block";
+            submitBtn.disabled = true;
+        } else {
+            warningBox.style.display = "none";
+            submitBtn.disabled = false;
+        }
+    }
+
+    quantityInput.addEventListener("input", updateValues);
+    updateValues();
+
+})();
+</script>
+
+</body>

@@ -1,0 +1,22 @@
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+<h1 style="text-align:center;">Home</h1>
+
+<div class="product-card" style="max-width: 600px; margin: 30px auto; text-align: center;">
+
+    {{#if user}}
+        <h2>Welcome back, {{user.name}}!</h2>
+        <p>This is your dashboard.</p>
+    {{else}}
+        <h2>Welcome to Tech-to-Me!</h2>
+        <p>Please log in to continue.</p>
+    {{/if}}
+
+</div>
+
+</body>

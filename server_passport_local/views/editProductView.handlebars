@@ -1,0 +1,90 @@
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+
+<body>
+
+    <h1>
+        {{#if isEdit}}
+            Update Product
+        {{else}}
+            Create New Product
+        {{/if}}
+    </h1>
+
+    <div class="product-card">
+
+        <form 
+            action="{{#if isEdit}}/editProduct/{{product._id}}{{else}}/addProduct{{/if}}" 
+            method="POST"
+            class="product-form"
+        >
+
+            <!-- Product Name -->
+            <div class="form-group">
+                <label>Name</label>
+                <input 
+                    type="text"
+                    name="name"
+                    required
+                    value="{{#if product}}{{product.name}}{{/if}}"
+                >
+            </div>
+
+            <!-- Description -->
+            <div class="form-group">
+                <label>Description</label>
+                <textarea 
+                    name="description"
+                    rows="4"
+                    required
+                >{{#if product}}{{product.description}}{{/if}}</textarea>
+            </div>
+
+            <!-- Price -->
+            <div class="form-group">
+                <label>Price ($)</label>
+                <input 
+                    type="number"
+                    name="price"
+                    step="0.01"
+                    min="0"
+                    required
+                    value="{{#if product}}{{product.price}}{{/if}}"
+                >
+            </div>
+
+            <!-- Quantity -->
+            <div class="form-group">
+                <label>Total Quantity</label>
+                <input 
+                    type="number"
+                    name="total_quantity"
+                    min="0"
+                    required
+                    value="{{#if product}}{{product.total_quantity}}{{/if}}"
+                >
+            </div>
+
+            <div class="form-buttons">
+
+                <button type="submit" class="primary-btn">
+                    {{#if isEdit}}
+                        Update Product
+                    {{else}}
+                        Create Product
+                    {{/if}}
+                </button>
+
+                <a href="/products" class="secondary-btn">
+                    Cancel
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</body>
